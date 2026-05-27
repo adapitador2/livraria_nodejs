@@ -3,8 +3,16 @@ import pool from "../db/database.js";
 class ClientesModel {
   async showClientes() {
     const [rows] = await pool.execute("select * from clientes;");
-
     return rows;
+
+    // return new Promise((resolve, reject) => {
+    //   pool.execute("select * from clientes;", (error, result) => {
+    //     if (error) return reject("erro no db");
+    //     console.log(result);
+
+    //     return resolve(result);
+    //   });
+    });
   }
 
   async getClienteByEmail(email) {
